@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: leads_api_prod
+    ports:
+      - "8000:8000"
+    command: ["uvicorn", "backend:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: leads_web_prod
+    ports:
+      - "8501:8501"
+    command: ["streamlit", "run", "streamlit_app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    depends_on:
+      - api
