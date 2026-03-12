@@ -1,7 +1,13 @@
 # Start backend and frontend for the Leads Scoring app (Windows PowerShell)
 # Usage: .\start_app.ps1
 
-$python = "C:/Users/um6p/AppData/Local/Programs/Python/Python311/python.exe"
+# Resolve python executable from PATH (supports python or python3).
+# If neither exists, set $python manually to the correct interpreter path.
+$python = (Get-Command python -ErrorAction SilentlyContinue)?.Source \
+    ?? (Get-Command python3 -ErrorAction SilentlyContinue)?.Source \
+    ?? "python"
+
+Write-Host "Using python: $python" -ForegroundColor Yellow
 
 Write-Host "Starting backend (FastAPI)..." -ForegroundColor Cyan
 Start-Process -NoNewWindow -FilePath $python -ArgumentList "-m", "uvicorn", "backend:app", "--reload", "--port", "8000"
